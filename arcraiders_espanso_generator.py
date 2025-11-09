@@ -9,28 +9,44 @@ API_CACHE_FILES = {
 
 API_BASE_URL = "https://metaforge.app/api/arc-raiders"
 
-
-def fetch_and_cache(api_path):
+def fetch_and_cache_all_pages(api_path):
     filename = API_CACHE_FILES.get(api_path)
     if not filename:
-        raise ValueError(f"No cache filename configured for API path: {api_path}")
+        raise ValueError(f"No cache filename for API path: {api_path}")
 
     if os.path.isfile(filename):
         print(f"Loading cached data from {filename}")
         with open(filename, "r", encoding="utf-8") as f:
             return json.load(f)
 
-    url = f"{API_BASE_URL}/{api_path}"
-    print(f"Downloading data from {url}")
-    response = requests.get(url)
-    response.raise_for_status()
-    data = response.json()
+    all_data = []
+    page = 1
+    limit = 40
 
+    while True:
+        url = f"{API_BASE_URL}/{api_path}?page={page}&limit={limit}"
+        print(f"Fetching page {page} from {url}")
+        response = requests.get(url)
+        response.raise_for_status()
+        data = response.json()
+
+        page_data = data.get("data", [])
+        pagination = data.get("pagination", {})
+        print(f"Page {page} data count: {len(page_data)}")
+        print(f"Pagination info: {pagination}")
+
+        all_data.extend(page_data)
+
+        if not pagination.get("hasNextPage", False):
+            print("No next page, finished fetching.")
+            break
+        page += 1
+
+    result = {"data": all_data}
     with open(filename, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+        json.dump(result, f, ensure_ascii=False, indent=2)
 
-    return data
-
+    return result
 
 def extract_required_items(quests_data):
     """
@@ -81,7 +97,9 @@ def save_yaml(data, filename="arcraiders_quests_espanso.yml"):
 
 
 def main():
-    quests_data = fetch_and_cache("quests")
+    quests_data = fetch_and_cache_all_pages("quests")
+    print(f"Fetched total {len(quests_data.get('data', []))} quests.")
+
     required_items = extract_required_items(quests_data)
     print(f"Extracted {len(required_items)} unique quest-required items.")
 

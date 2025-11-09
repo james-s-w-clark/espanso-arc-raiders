@@ -10,6 +10,20 @@ matches:
 - trigger: :great_mullein
   replace: 'Great Mullein (Quest Required Qty: 1)'
 - trigger: :wires
-  replace: 'Wires (Quest Required Qty: 4)'
+  replace: 'Wires (Quest Required Qty: 10)'
 - trigger: :burletta_i
   replace: 'Burletta I (Quest Required Qty: 1)'
+- trigger: :wasp_driver
+  replace: 'Wasp Driver (Quest Required Qty: 2)'
+- trigger: :hornet_driver
+  replace: 'Hornet Driver (Quest Required Qty: 2)'
+- trigger: :snitch_scanner
+  replace: 'Snitch Scanner (Quest Required Qty: 2)'
+- trigger: :battery
+  replace: 'Battery (Quest Required Qty: 1)'
+- trigger: :water_pump
+  replace: 'Water Pump (Quest Required Qty: 1)'
+- trigger: :fertilizer
+  replace: 'Fertilizer (Quest Required Qty: 1)'
+- trigger: :fireball_burner
+  replace: 'Fireball Burner (Quest Required Qty: 1)'
