@@ -1,0 +1,15 @@
+matches:
+- trigger: :arc_alloy
+  replace: 'ARC Alloy (Quest Required Qty: 3)'
+- trigger: :syringe
+  replace: 'Syringe (Quest Required Qty: 1)'
+- trigger: :antiseptic
+  replace: 'Antiseptic (Quest Required Qty: 2)'
+- trigger: :durable_cloth
+  replace: 'Durable Cloth (Quest Required Qty: 1)'
+- trigger: :great_mullein
+  replace: 'Great Mullein (Quest Required Qty: 1)'
+- trigger: :wires
+  replace: 'Wires (Quest Required Qty: 4)'
+- trigger: :burletta_i
+  replace: 'Burletta I (Quest Required Qty: 1)'
