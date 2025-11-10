@@ -53,7 +53,7 @@ def extract_required_items_with_quests(quests_data):
     """
     Returns a dict mapping item IDs to dicts containing:
     - 'name': item name
-    - 'quests': list of quest names and objectives requiring the item
+    - 'quests': list of dicts with quest names, objectives, and quantity required
     """
     required_items = {}
 
@@ -64,6 +64,7 @@ def extract_required_items_with_quests(quests_data):
             item = req.get("item", {})
             item_id = item.get("id")
             item_name = item.get("name")
+            quantity = int(req.get("quantity", 1))
             if not item_id:
                 continue
 
@@ -73,19 +74,38 @@ def extract_required_items_with_quests(quests_data):
                     "quests": []
                 }
 
-            # Append the quest info
             required_items[item_id]["quests"].append({
                 "quest_name": quest_name,
-                "objectives": objectives
+                "objectives": objectives,
+                "quantity": quantity
             })
 
     return required_items
 
 
+def clean_trigger(name):
+    """
+    Creates a trigger by removing spaces and dashes from the item name,
+    prefixing with colon ':'.
+    Example: 'Fireball Burner' -> ':fireballburner'
+    """
+    cleaned = name.replace(" ", "").replace("-", "").lower()
+    return ":" + cleaned
+
+def clean_replace_text(replace_text):
+    """
+    Replace all em-dashes (—) with simple dashes (-) in the replacement text.
+    """
+    return replace_text.replace("—", "-")
+
 def build_espanso_dict_from_items_with_quests(items_dict):
     """
-    Builds an Espanso dictionary where the replace field includes
-    the item name, and all quests and objectives that require it.
+    Builds an Espanso dictionary with:
+    - One entry per item.
+    - The trigger as colon + item name without spaces/dashes.
+    - The replace text excludes repeating item name.
+    - Each quest shows "N required", quest name, and objectives filtered by item name.
+    - Objectives and quests separated by simple dashes.
     """
     matches = []
     for item_id, data in items_dict.items():
@@ -94,18 +114,37 @@ def build_espanso_dict_from_items_with_quests(items_dict):
         if not name:
             continue
 
-        trigger = ":" + name.lower().replace(" ", "_").replace("-", "_")
+        trigger = clean_trigger(name)
 
-        # Create a multiline replacement text with quest names and their objectives
-        quest_descriptions = []
+        # Group quests by quest name to prevent duplicates
+        quest_map = {}
+        name_lower = name.lower()
         for q in quests:
             quest_name = q.get("quest_name", "Unknown Quest")
+            quantity = q.get("quantity", 1)
             objectives = q.get("objectives", [])
-            # Escape newlines for Espanso literal display
-            objectives_text = "\\n  - ".join(objectives) if objectives else "No objectives listed"
-            quest_descriptions.append(f"{quest_name}:\\n  - {objectives_text}")
 
-        replace = f"{name} (Required in quests):\\n" + "\\n\\n".join(quest_descriptions)
+            # Filter objectives mentioning the item name
+            filtered_objs = [obj for obj in objectives if name_lower in obj.lower()]
+            if not filtered_objs:
+                filtered_objs = ["(no matching objective)"]
+            combined_obj = " - ".join(filtered_objs)
+
+            if quest_name not in quest_map:
+                quest_map[quest_name] = {"quantity": quantity, "objectives_text": combined_obj}
+            else:
+                quest_map[quest_name]["quantity"] += quantity
+                if combined_obj not in quest_map[quest_name]["objectives_text"]:
+                    quest_map[quest_name]["objectives_text"] += " - " + combined_obj
+
+        quest_descriptions = []
+        for quest_name, info in quest_map.items():
+            qty = info["quantity"]
+            obj_text = info["objectives_text"]
+            quest_descriptions.append(f"{qty} required - {quest_name} - {obj_text}")
+
+        replace = f"{name}: - " + " - ".join(quest_descriptions)
+        replace = clean_replace_text(replace)
 
         matches.append({"trigger": trigger, "replace": replace})
 

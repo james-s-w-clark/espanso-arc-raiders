@@ -1,55 +1,35 @@
 matches:
-- trigger: :arc_alloy
-  replace: ARC Alloy (Required in quests):\nClearer Skies:\n  - Destroy 3 ARC enemies\n  -
-    Get 3 ARC Alloy for Shani
+- trigger: :arcalloy
+  replace: 'ARC Alloy: - 3 required - Clearer Skies - Get 3 ARC Alloy for Shani'
 - trigger: :syringe
-  replace: Syringe (Required in quests):\nDoctor's Orders:\n  - Obtain 1 Syringe\n  -
-    Obtain 2 Antiseptic\n  - Obtain 1 Durable Cloth\n  - Obtain 1 Great Mullein
+  replace: 'Syringe: - 1 required - Doctor''s Orders - Obtain 1 Syringe'
 - trigger: :antiseptic
-  replace: Antiseptic (Required in quests):\nDoctor's Orders:\n  - Obtain 1 Syringe\n  -
-    Obtain 2 Antiseptic\n  - Obtain 1 Durable Cloth\n  - Obtain 1 Great Mullein
-- trigger: :durable_cloth
-  replace: Durable Cloth (Required in quests):\nDoctor's Orders:\n  - Obtain 1 Syringe\n  -
-    Obtain 2 Antiseptic\n  - Obtain 1 Durable Cloth\n  - Obtain 1 Great Mullein
-- trigger: :great_mullein
-  replace: Great Mullein (Required in quests):\nDoctor's Orders:\n  - Obtain 1 Syringe\n  -
-    Obtain 2 Antiseptic\n  - Obtain 1 Durable Cloth\n  - Obtain 1 Great Mullein
+  replace: 'Antiseptic: - 2 required - Doctor''s Orders - Obtain 2 Antiseptic'
+- trigger: :durablecloth
+  replace: 'Durable Cloth: - 1 required - Doctor''s Orders - Obtain 1 Durable Cloth'
+- trigger: :greatmullein
+  replace: 'Great Mullein: - 1 required - Doctor''s Orders - Obtain 1 Great Mullein'
 - trigger: :wires
-  replace: Wires (Required in quests):\nFlickering Threat:\n  - Enter the Power Generation
-    Complex by The Dam\n  - Find the Generator Room\n  - Repair the Generator\n  -
-    Find the Ventilation Shaft\n  - Enable the power via the power switch undernearth
-    the stairs\n\nTrash Into Treasure:\n  - Obtain 6 Wires\n  - Obtain 1 Battery
-- trigger: :burletta_i
-  replace: Burletta I (Required in quests):\nIndustrial Espionage:\n  - Find Tian
-    Wen's weapon cache near the Gas Station in the Outskirts\n  - Deliver the Burletta
-    to the rival weapon cache\n  - Plant a bug on the weapon cache
-- trigger: :wasp_driver
-  replace: Wasp Driver (Required in quests):\nThe Trifecta:\n  - Destroy a Wasp\n  -
-    Get a Wasp Driver for Shani\n  - Destroy a Hornet\n  - Get a Hornet Driver for
-    Shani\n  - Destroy a Snitch Scanner\n  - Get a Snitch Scanner for Shani
-- trigger: :hornet_driver
-  replace: Hornet Driver (Required in quests):\nThe Trifecta:\n  - Destroy a Wasp\n  -
-    Get a Wasp Driver for Shani\n  - Destroy a Hornet\n  - Get a Hornet Driver for
-    Shani\n  - Destroy a Snitch Scanner\n  - Get a Snitch Scanner for Shani
-- trigger: :snitch_scanner
-  replace: Snitch Scanner (Required in quests):\nThe Trifecta:\n  - Destroy a Wasp\n  -
-    Get a Wasp Driver for Shani\n  - Destroy a Hornet\n  - Get a Hornet Driver for
-    Shani\n  - Destroy a Snitch Scanner\n  - Get a Snitch Scanner for Shani
+  replace: 'Wires: - 4 required - Flickering Threat - (no matching objective) - 6
+    required - Trash Into Treasure - Obtain 6 Wires'
+- trigger: :burlettai
+  replace: 'Burletta I: - 1 required - Industrial Espionage - (no matching objective)'
+- trigger: :waspdriver
+  replace: 'Wasp Driver: - 2 required - The Trifecta - Get a Wasp Driver for Shani'
+- trigger: :hornetdriver
+  replace: 'Hornet Driver: - 2 required - The Trifecta - Get a Hornet Driver for Shani'
+- trigger: :snitchscanner
+  replace: 'Snitch Scanner: - 2 required - The Trifecta - Destroy a Snitch Scanner
+    - Get a Snitch Scanner for Shani'
 - trigger: :battery
-  replace: Battery (Required in quests):\nTrash Into Treasure:\n  - Obtain 6 Wires\n  -
-    Obtain 1 Battery
-- trigger: :water_pump
-  replace: Water Pump (Required in quests):\nUnexpected Initiative:\n  - In One Round:\n  -
-    Reach the Grandioso Apartments in Buried City\n  - Search for Fertilizer on the
-    rooftop of the Grandioso Apartments\n  - Reach Piazza Roma in Buried City\n  -
-    Search for a Water Pump in the broken rooftop gardens at Piazza Roma\n  - Deliver
-    a Water Pump to Tian Wen\n  - Deliver Fertilizer to Tian Wen
+  replace: 'Battery: - 1 required - Trash Into Treasure - Obtain 1 Battery'
+- trigger: :waterpump
+  replace: 'Water Pump: - 1 required - Unexpected Initiative - Search for a Water
+    Pump in the broken rooftop gardens at Piazza Roma - Deliver a Water Pump to Tian
+    Wen'
 - trigger: :fertilizer
-  replace: Fertilizer (Required in quests):\nUnexpected Initiative:\n  - In One Round:\n  -
-    Reach the Grandioso Apartments in Buried City\n  - Search for Fertilizer on the
-    rooftop of the Grandioso Apartments\n  - Reach Piazza Roma in Buried City\n  -
-    Search for a Water Pump in the broken rooftop gardens at Piazza Roma\n  - Deliver
-    a Water Pump to Tian Wen\n  - Deliver Fertilizer to Tian Wen
-- trigger: :fireball_burner
-  replace: Fireball Burner (Required in quests):\nWhat Goes Around:\n  - Destroy any
-    ARC enemy using a Fireball Burner
+  replace: 'Fertilizer: - 1 required - Unexpected Initiative - Search for Fertilizer
+    on the rooftop of the Grandioso Apartments - Deliver Fertilizer to Tian Wen'
+- trigger: :fireballburner
+  replace: 'Fireball Burner: - 1 required - What Goes Around - Destroy any ARC enemy
+    using a Fireball Burner'
