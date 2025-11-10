@@ -18,10 +18,7 @@ def clean_replace_text(text: str) -> str:
     return text.replace("—", "-")
 
 
-def build_espanso_dict_from_items_with_quests(items_dict: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Build Espanso dictionary structure with triggers and replacement texts correctly formatted.
-    """
+def build_espanso_dict_from_items_with_quests(items_dict):
     matches = []
     for item_id, data in items_dict.items():
         name = data.get("name")
@@ -31,7 +28,6 @@ def build_espanso_dict_from_items_with_quests(items_dict: Dict[str, Any]) -> Dic
 
         trigger = clean_trigger(name)
 
-        # Group quests by name to avoid duplicates
         quest_map = {}
         name_lower = name.lower()
         for q in quests:
@@ -39,6 +35,7 @@ def build_espanso_dict_from_items_with_quests(items_dict: Dict[str, Any]) -> Dic
             quantity = q.get("quantity", 1)
             objectives = q.get("objectives", [])
 
+            # Filter objectives mentioning the item name (case insensitive)
             filtered_objs = [obj for obj in objectives if name_lower in obj.lower()]
             if not filtered_objs:
                 filtered_objs = ["(no matching objective)"]
@@ -56,14 +53,16 @@ def build_espanso_dict_from_items_with_quests(items_dict: Dict[str, Any]) -> Dic
         for quest_name, info in quest_map.items():
             qty = info["quantity"]
             obj_text = info["objectives_text"]
-            quest_descriptions.append(f"{qty} required - {quest_name} - {obj_text}")
+            # Format as: QuestName [Quantity] - Objective(s)
+            quest_descriptions.append(f"{quest_name} [{qty}] - {obj_text}")
 
-        replace = f"{name}: - " + " - ".join(quest_descriptions)
+        replace = " - ".join(quest_descriptions)
         replace = clean_replace_text(replace)
 
         matches.append({"trigger": trigger, "replace": replace})
 
     return {"matches": matches}
+
 
 
 def save_yaml(data: Dict[str, Any], filename: str = "arcraiders_quests_espanso.yml") -> None:

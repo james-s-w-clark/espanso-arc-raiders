@@ -1,35 +1,33 @@
 matches:
 - trigger: :arcalloy
-  replace: 'ARC Alloy: - 3 required - Clearer Skies - Get 3 ARC Alloy for Shani'
+  replace: Clearer Skies [3] - Get 3 ARC Alloy for Shani
 - trigger: :syringe
-  replace: 'Syringe: - 1 required - Doctor''s Orders - Obtain 1 Syringe'
+  replace: Doctor's Orders [1] - Obtain 1 Syringe
 - trigger: :antiseptic
-  replace: 'Antiseptic: - 2 required - Doctor''s Orders - Obtain 2 Antiseptic'
+  replace: Doctor's Orders [2] - Obtain 2 Antiseptic
 - trigger: :durablecloth
-  replace: 'Durable Cloth: - 1 required - Doctor''s Orders - Obtain 1 Durable Cloth'
+  replace: Doctor's Orders [1] - Obtain 1 Durable Cloth
 - trigger: :greatmullein
-  replace: 'Great Mullein: - 1 required - Doctor''s Orders - Obtain 1 Great Mullein'
+  replace: Doctor's Orders [1] - Obtain 1 Great Mullein
 - trigger: :wires
-  replace: 'Wires: - 4 required - Flickering Threat - (no matching objective) - 6
-    required - Trash Into Treasure - Obtain 6 Wires'
+  replace: Flickering Threat [4] - (no matching objective) - Trash Into Treasure [6]
+    - Obtain 6 Wires
 - trigger: :burlettai
-  replace: 'Burletta I: - 1 required - Industrial Espionage - (no matching objective)'
+  replace: Industrial Espionage [1] - (no matching objective)
 - trigger: :waspdriver
-  replace: 'Wasp Driver: - 2 required - The Trifecta - Get a Wasp Driver for Shani'
+  replace: The Trifecta [2] - Get a Wasp Driver for Shani
 - trigger: :hornetdriver
-  replace: 'Hornet Driver: - 2 required - The Trifecta - Get a Hornet Driver for Shani'
+  replace: The Trifecta [2] - Get a Hornet Driver for Shani
 - trigger: :snitchscanner
-  replace: 'Snitch Scanner: - 2 required - The Trifecta - Destroy a Snitch Scanner
-    - Get a Snitch Scanner for Shani'
+  replace: The Trifecta [2] - Destroy a Snitch Scanner - Get a Snitch Scanner for
+    Shani
 - trigger: :battery
-  replace: 'Battery: - 1 required - Trash Into Treasure - Obtain 1 Battery'
+  replace: Trash Into Treasure [1] - Obtain 1 Battery
 - trigger: :waterpump
-  replace: 'Water Pump: - 1 required - Unexpected Initiative - Search for a Water
-    Pump in the broken rooftop gardens at Piazza Roma - Deliver a Water Pump to Tian
-    Wen'
+  replace: Unexpected Initiative [1] - Search for a Water Pump in the broken rooftop
+    gardens at Piazza Roma - Deliver a Water Pump to Tian Wen
 - trigger: :fertilizer
-  replace: 'Fertilizer: - 1 required - Unexpected Initiative - Search for Fertilizer
-    on the rooftop of the Grandioso Apartments - Deliver Fertilizer to Tian Wen'
+  replace: Unexpected Initiative [1] - Search for Fertilizer on the rooftop of the
+    Grandioso Apartments - Deliver Fertilizer to Tian Wen
 - trigger: :fireballburner
-  replace: 'Fireball Burner: - 1 required - What Goes Around - Destroy any ARC enemy
-    using a Fireball Burner'
+  replace: What Goes Around [1] - Destroy any ARC enemy using a Fireball Burner
